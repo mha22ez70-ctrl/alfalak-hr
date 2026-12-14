@@ -828,6 +828,10 @@ const AR={
  fuGhostBody:'سجلّ الاستيراد يقول {n} عملية بمبلغ {a}، والموجود في القاعدة صفر. فإمّا أن الاستيراد كتب سطر الشهر وتعثّر في العمليات، وإمّا أنه تُراجِع عنه فحُذفت العمليات وبقي السطر.',
  fuGhostFix:'امحُ سطر الشهر ثم أعد رفع الملف — ولن يقبل البرنامج إعادة الاستيراد قبل محوه.',
  fuGhostBtn:'امحُ السطر وأعد الاستيراد',
+ rnSearch:'ابحث بالاسم أو اللوحة أو نوع الوثيقة', rnAllKinds:'كل الأنواع',
+ rnKind:'نوع الوثيقة', rnSrc:'الجهة', rnAllSrc:'الكل', rnWhen:'المدة',
+ rnAllWhen:'كل المدد', rnExpired:'منتهية فعلاً', rnIn15:'خلال ١٥ يوماً',
+ rnIn30:'خلال ٣٠ يوماً', rnNotYet:'لم تنتهِ بعد', rnOf:'من', rnClear:'مسح الترشيح',
  fuUnregNote:'كل لوحة هنا تحتاج تفسيراً: مركبة ناقصة من السجل، أم بطاقة بقيت فعّالة على مركبة لم تعد للشركة؟',
  fuOfBill:'من الفاتورة', fuNear:'بعد السابقة بـ{n} دقيقة', fuTiny:'تعبئة ضئيلة', fuNight:'تعبئة ليلية',
  fuSummaryOnly:'هذا الشهر مستورد من الملخص الشهري — لا تفاصيل لعملياته. استورد التقرير التفصيلي لتراها.',
@@ -1155,6 +1159,10 @@ const EN={
  fuGhostBody:'The import log says {n} transactions worth {a}; the database holds none. Either the import wrote the month row and failed on the transactions, or it was undone and the row stayed behind.',
  fuGhostFix:'Clear the month row, then upload the file again — re-importing is blocked until it is cleared.',
  fuGhostBtn:'Clear the row and re-import',
+ rnSearch:'Search by name, plate or document', rnAllKinds:'All documents',
+ rnKind:'Document', rnSrc:'Belongs to', rnAllSrc:'All', rnWhen:'Window',
+ rnAllWhen:'Any time', rnExpired:'Already expired', rnIn15:'Within 15 days',
+ rnIn30:'Within 30 days', rnNotYet:'Not expired yet', rnOf:'of', rnClear:'Clear filters',
  fuUnregNote:'Each plate here needs an explanation: a vehicle missing from the register, or a card still active on a vehicle the company no longer owns?',
  fuOfBill:'of the bill', fuNear:'{n} min after the previous', fuTiny:'Tiny fill', fuNight:'Night fill',
  fuSummaryOnly:'This month was imported from the monthly summary — it has no per-transaction detail. Import the detailed report to see it.',
@@ -1577,16 +1585,20 @@ function copy(txt,msg){const done=()=>toast(msg||t('copied'));
   document.body.appendChild(el);el.select();try{document.execCommand('copy');done()}catch(e){toast(t('copyFailed'))}el.remove()}}
 const csv=rows=>rows.map(r=>r.map(c=>{const v=String(c??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\n');
 
+/*  src ثابت لا يتغيّر بلغة الواجهة، فالترشيح يقوم عليه لا على
+    النصّ المعروض — وإلا انكسر الترشيح عند التحويل إلى الإنجليزية. */
 function docsDue(){const r=[];
- S.emp.forEach(e=>{if(e.iqama)r.push({who:e.name,what:t('iqama'),date:e.iqama,go:'employees'});
-  if(e.passport)r.push({who:e.name,what:t('passport'),date:e.passport,go:'employees'});
-  if(e.medical)r.push({who:e.name,what:t('medical'),date:e.medical,go:'employees'})});
- S.veh.forEach(v=>{const w=v.model+' ('+v.plate+')';
-  if(v.istimara)r.push({who:w,what:t('istimara'),date:v.istimara,go:'vehicles'});
-  if(v.insurance)r.push({who:w,what:t('insurance'),date:v.insurance,go:'vehicles'});
-  if(v.inspect)r.push({who:w,what:t('inspection'),date:v.inspect,go:'vehicles'})});
+ S.emp.forEach(e=>{const o={who:e.name,src:'emp',dept:e.dept||''};
+  if(e.iqama)r.push({...o,what:t('iqama'),date:e.iqama,go:'employees'});
+  if(e.passport)r.push({...o,what:t('passport'),date:e.passport,go:'employees'});
+  if(e.medical)r.push({...o,what:t('medical'),date:e.medical,go:'employees'})});
+ S.veh.forEach(v=>{const o={who:v.model+' ('+v.plate+')',src:'veh',dept:''};
+  if(v.istimara)r.push({...o,what:t('istimara'),date:v.istimara,go:'vehicles'});
+  if(v.insurance)r.push({...o,what:t('insurance'),date:v.insurance,go:'vehicles'});
+  if(v.inspect)r.push({...o,what:t('inspection'),date:v.inspect,go:'vehicles'})});
  if(can('team'))(S.cdoc||[]).forEach(d=>{
-  if(d.active&&d.expiry)r.push({who:d.issuer||orgTitle(),what:d.name,date:d.expiry,go:'cdocs'})});
+  if(d.active&&d.expiry)r.push({who:d.issuer||orgTitle(),src:'org',dept:'',
+    what:d.name,date:d.expiry,go:'cdocs'})});
  return r.map(x=>({...x,d:daysTo(x.date)})).filter(x=>x.d<=60).sort((a,b)=>a.d-b.d)}
 
 function ledger(){const L=[];
@@ -3555,18 +3567,57 @@ function exportFleetPdf(){
  setTimeout(()=>window.print(),60)}
 
 /* ---------- التجديدات ---------- */
+const RF={q:'',k:'',s:'',w:''};
+
 function renewals(){
- const D=docsDue(),ex=D.filter(x=>x.d<0).length,lane={};
+ const ALL=docsDue();
+ const kinds=[...new Set(ALL.map(x=>x.what))].sort((a,b)=>a.localeCompare(b,'ar'));
+
+ const D=ALL
+  .filter(x=>!RF.s||x.src===RF.s)
+  .filter(x=>!RF.k||x.what===RF.k)
+  .filter(x=>RF.w==='ex'?x.d<0 : RF.w==='15'?(x.d>=0&&x.d<=15)
+            :RF.w==='30'?(x.d>=0&&x.d<=30) : RF.w==='soon'?x.d>=0 : true)
+  .filter(x=>{if(!RF.q)return true;const q=nrm(RF.q);
+   return nrm(x.who).includes(q)||nrm(x.what).includes(q)});
+
+ const ex=D.filter(x=>x.d<0).length, lane={};
  const dots=D.map(x=>{const p=Math.max(0,Math.min(60,x.d))/60*100,k=Math.round(p/6);lane[k]=(lane[k]||0)+1;
   return`<button class="dot ${lvl(x.d)}" style="inset-inline-start:${p}%;top:${26-(lane[k]-1)*16}px" data-go="${x.go}" aria-label="${esc(x.what+' '+x.who)}" title="${esc(x.what+': '+x.who)}"></button>`}).join('');
  const ticks=[[0,t('todayWord')],[15,t('d15')],[30,t('d30')],[45,t('d45')],[60,t('d60')]]
   .map(([n,lb])=>`<span class="tick" style="inset-inline-start:${n/60*100}%">${lb}</span>`).join('');
+ const on=RF.q||RF.k||RF.s||RF.w;
+
  return`<div class="pagehead"><div><h1>${t('docsNeedRenewal')}</h1>
-   <p>${num(D.length)} · ${ex} ${t('expiredNow')}</p></div></div>
+   <p>${num(D.length)}${on?` ${t('rnOf')} ${num(ALL.length)}`:''} · ${num(ex)} ${t('expiredNow')}</p></div>
+  <div class="acts">${on?`<button class="btn" data-act="rnClear">${t('rnClear')}</button>`:''}</div></div>
+
+ <div class="bar">
+  <span class="field"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--ink3)" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+   <input id="rnq" type="search" placeholder="${t('rnSearch')}" value="${esc(RF.q)}" aria-label="${t('rnSearch')}"></span>
+  <span class="field" style="flex:0 1 190px"><select id="rnk" aria-label="${t('rnKind')}">
+   <option value="">${t('rnAllKinds')}</option>
+   ${kinds.map(k=>`<option value="${esc(k)}"${RF.k===k?' selected':''}>${esc(k)}</option>`).join('')}</select></span>
+  <span class="field" style="flex:0 1 150px"><select id="rns" aria-label="${t('rnSrc')}">
+   <option value="">${t('rnAllSrc')}</option>
+   <option value="emp"${RF.s==='emp'?' selected':''}>${t('employees')}</option>
+   <option value="veh"${RF.s==='veh'?' selected':''}>${t('vehicles')}</option>
+   ${can('team')?`<option value="org"${RF.s==='org'?' selected':''}>${t('cdocs')}</option>`:''}
+  </select></span>
+  <span class="field" style="flex:0 1 160px"><select id="rnw" aria-label="${t('rnWhen')}">
+   <option value="">${t('rnAllWhen')}</option>
+   <option value="ex"${RF.w==='ex'?' selected':''}>${t('rnExpired')}</option>
+   <option value="15"${RF.w==='15'?' selected':''}>${t('rnIn15')}</option>
+   <option value="30"${RF.w==='30'?' selected':''}>${t('rnIn30')}</option>
+   <option value="soon"${RF.w==='soon'?' selected':''}>${t('rnNotYet')}</option>
+  </select></span>
+ </div>
+
  ${D.length?`<div class="card"><div class="runway"><div class="track"></div>${ticks}${dots}</div>
   <ul class="docs">${D.map(x=>`<li><i class="${lvl(x.d)}"></i>
    <button data-go="${x.go}"><b>${esc(x.what)}</b> <span class="muted">${esc(x.who)}</span></button>
-   ${expTag(x.date)}</li>`).join('')}</ul></div>`:`<p class="empty">${t('allValid')}</p>`}`}
+   ${expTag(x.date)}</li>`).join('')}</ul></div>`
+  :`<p class="empty">${ALL.length?t('noMatch'):t('allValid')}</p>`}`}
 
 /* ---------- الإجازات ---------- */
 const dur=l=>Math.round((pd(l.to)-pd(l.from))/864e5)+1;
@@ -4578,6 +4629,10 @@ $('#view').addEventListener('input',e=>{
   VF.q=$('#vq').value;VF.st=$('#vst').value;render();
   const el=$('#'+e.target.id);if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(x){}}
   return}
+ if(e.target.id==='rnq'||e.target.id==='rnk'||e.target.id==='rns'||e.target.id==='rnw'){
+  RF.q=$('#rnq').value;RF.k=$('#rnk').value;RF.s=$('#rns').value;RF.w=$('#rnw').value;render();
+  const el=$('#'+e.target.id);if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(x){}}
+  return}
  if(e.target.id==='pFile'){const f=e.target.files&&e.target.files[0];
   e.target.value='';if(f)pickInvoice(f);return}
  if(e.target.id==='pq'||e.target.id==='pm'){
@@ -4625,6 +4680,7 @@ document.addEventListener('click',async e=>{
   impCdoc:()=>{if(can('finance'))openImport('cdoc')},
   expEmp:()=>{if(can('manage'))exportKind('emp')},
   expLeave:()=>{if(can('manage'))exportKind('leave')},
+  rnClear:()=>{RF.q='';RF.k='';RF.s='';RF.w='';render()},
   expPinv:()=>{if(can('finance'))exportPurchases()},
   delPinv:async()=>{if(!can('finance'))return;if(!ask(t('confirmDelItem')))return;
    try{busy(true);await api.del('purchase_invoices',id);await refreshAll();toast(t('deletedOk'))}
