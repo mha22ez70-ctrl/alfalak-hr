@@ -403,6 +403,8 @@ table.cdt td.clips{white-space:nowrap}
 .frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 11px;
   border:1px solid var(--line);border-radius:9px;margin-top:7px;font-size:13.5px}
 .frow .flab{flex:1 1 160px;min-width:0;font-weight:600}
+.lrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lrow .tag{font-size:10.5px;padding:1px 7px}
 h4.sechead2{margin:18px 0 8px;font-size:13px;color:var(--ink3);font-weight:600;
   letter-spacing:.02em}
 @media (max-width:520px){.trow .tlab{flex-basis:92px}}
@@ -750,11 +752,35 @@ const AR={
  pwColumn:'كلمة المرور', pwResetHint:'لإعادة تعيينها: ألغِ الحساب ثم فعّل الدخول من جديد.',
  pwOutBtn:'تسجيل الخروج', myAccount:'حسابي', employer:'صاحب العمل', employers:'أصحاب العمل',
  uploadType:'نوع الملف غير مقبول — الصور وملفات PDF فقط.', waitMsg:'جارٍ التحميل…',
- lvRecord:'سجل الإجازات', lvEntries:'إجازة', lvDaysThisYear:'أيام معتمدة هذه السنة',
+ lvRecord:'سجل الإجازات',
+ purchases:'فواتير المشتريات', pInvoices:'فاتورة', pShoot:'تصوير فاتورة',
+ pReview:'راجع الفاتورة قبل الحفظ', pSupplier:'المورّد', pVat:'الرقم الضريبي',
+ pInvNo:'رقم الفاتورة', pDate:'التاريخ', pTotal:'الإجمالي شامل الضريبة', pTax:'الضريبة',
+ pNet:'قبل الضريبة', pRate:'نسبة الضريبة', pRateOdd:'ليست ١٥٪ — راجعها',
+ pCat:'البند', pLines:'الأصناف', pDesc:'الصنف', pQty:'الكمية', pPrice:'سعر الوحدة',
+ pFromQR:'من الرمز', pUnread:'لم يُقرأ',
+ pKind:'نوع الفاتورة', pKindTax:'ضريبية', pKindNoTax:'غير ضريبية', pTaxable:'فاتورة ضريبية',
+ pQRok:'قُرئ الرمز الضريبي — المورّد والرقم الضريبي والمبالغ والتاريخ منقولة من الفاتورة حرفياً.',
+ pNoQR:'لا رمز ضريبي — إمّا أنها فاتورة غير ضريبية، أو لم يظهر الرمز في الصورة. كل الحقول من القراءة الآلية، فراجعها.',
+ pCost:'تكلفة هذه القراءة:', pTokens:'وحدة',
+ pTotalShown:'إجمالي المعروض', pTaxShown:'ضريبة المعروض', pNetShown:'صافي المعروض',
+ pDeductible:'قابلة للخصم', pBeforeTax:'قبل الضريبة',
+ pNoNumber:'بلا رقم فاتورة', pNoNumberShort:'بلا رقم', pNeedsFix:'تحتاج إكمالاً',
+ pSearch:'ابحث بالمورّد أو رقم الفاتورة أو الرقم الضريبي', pAllMonths:'كل الشهور',
+ pNone:'لا فواتير بعد — صوّر أول فاتورة.', pNeedTotal:'الإجمالي مطلوب.',
+ pDupAsk:'هذه الفاتورة مُدخَلة من قبل بتاريخ {d} بمبلغ {t}. أتريد الحفظ على أي حال؟',
+ aiFailed:'تعذّرت القراءة الآلية.',
+ aiErr_no_key:'مفتاح القراءة غير مضبوط في أسرار الدالة.',
+ aiErr_bad_key:'مفتاح القراءة غير صحيح.',
+ aiErr_rate:'تجاوزت حدّ الطلبات — أعد المحاولة بعد قليل.',
+ aiErr_too_big:'الصورة كبيرة — صوّرها بجودة أقل.',
+ aiErr_bad_type:'نوع الملف غير مدعوم.', aiErr_no_image:'لا صورة.',
+ aiErr_unreachable:'تعذّر الوصول إلى خدمة القراءة.',
+ aiErr_no_result:'لم تُرجِع الخدمة نتيجة.', aiErr_api_error:'خطأ من خدمة القراءة.', lvEntries:'إجازة', lvDaysThisYear:'أيام معتمدة هذه السنة',
  lvStaffCount:'موظفون لهم إجازات', lvShownDays:'أيام المعروض',
  lvSearch:'ابحث بالاسم أو النوع أو رقم التأشيرة', lvAllStatus:'كل الحالات', lvAllYears:'كل السنوات',
  lvWaitSup:'عند مدير القسم', lvWaitMgr:'عند المدير العام', lvPeriod:'الفترة',
- details:'تفاصيل', lvReset:'إعادة إلى الانتظار',
+ lvReset:'إعادة إلى الانتظار',
  lvApproved:'معتمدة', lvRejected:'مرفوضة', lvWaitSupShort:'عند مدير القسم',
  lvTrail:'من اعتمدها', lvBySup:'مدير القسم', lvByMgr:'المدير العام', lvByRej:'رفضها',
  lvNotYet:'لم تمرّ عليه بعد', lvDetails:'تفاصيل الإجازة',
@@ -798,6 +824,10 @@ const AR={
  fuUndone:'تم التراجع عن', fuVehicles:'مركبة', fuAvgPrice:'متوسط السعر', fuAvgFill:'متوسط التعبئة',
  fuStation:'المحطة', fuProduct:'المنتج', fuInReg:'في السجل', fuUnreg:'غير مسجّلة',
  fuUnregHead:'{n} لوحة تسحب وقوداً وليست في سجل المركبات',
+ fuGhostHead:'شهر {m} مسجَّل في الاستيراد ولا عمليات له',
+ fuGhostBody:'سجلّ الاستيراد يقول {n} عملية بمبلغ {a}، والموجود في القاعدة صفر. فإمّا أن الاستيراد كتب سطر الشهر وتعثّر في العمليات، وإمّا أنه تُراجِع عنه فحُذفت العمليات وبقي السطر.',
+ fuGhostFix:'امحُ سطر الشهر ثم أعد رفع الملف — ولن يقبل البرنامج إعادة الاستيراد قبل محوه.',
+ fuGhostBtn:'امحُ السطر وأعد الاستيراد',
  fuUnregNote:'كل لوحة هنا تحتاج تفسيراً: مركبة ناقصة من السجل، أم بطاقة بقيت فعّالة على مركبة لم تعد للشركة؟',
  fuOfBill:'من الفاتورة', fuNear:'بعد السابقة بـ{n} دقيقة', fuTiny:'تعبئة ضئيلة', fuNight:'تعبئة ليلية',
  fuSummaryOnly:'هذا الشهر مستورد من الملخص الشهري — لا تفاصيل لعملياته. استورد التقرير التفصيلي لتراها.',
@@ -1049,11 +1079,35 @@ const EN={
  pwColumn:'Password', pwResetHint:'To reset: cancel the account, then activate the login again.',
  pwOutBtn:'Sign out', myAccount:'My account', employer:'Employer', employers:'Employers',
  uploadType:'File type not accepted — images and PDF only.', waitMsg:'Loading…',
- lvRecord:'Leave record', lvEntries:'leaves', lvDaysThisYear:'Approved days this year',
+ lvRecord:'Leave record',
+ purchases:'Purchase invoices', pInvoices:'invoices', pShoot:'Scan invoice',
+ pReview:'Check before saving', pSupplier:'Supplier', pVat:'VAT number',
+ pInvNo:'Invoice number', pDate:'Date', pTotal:'Total with VAT', pTax:'VAT',
+ pNet:'Before VAT', pRate:'VAT rate', pRateOdd:'Not 15% — check it',
+ pCat:'Category', pLines:'Items', pDesc:'Item', pQty:'Qty', pPrice:'Unit price',
+ pFromQR:'From QR', pUnread:'Not read',
+ pKind:'Invoice type', pKindTax:'Tax invoice', pKindNoTax:'Non-tax', pTaxable:'tax invoices',
+ pQRok:'QR code read — supplier, VAT number, amounts and date are taken from the invoice itself.',
+ pNoQR:'No tax QR code — either this is a non-tax invoice, or the code did not show in the photo. Every field came from the AI reading, so check them.',
+ pCost:'This reading cost:', pTokens:'tokens',
+ pTotalShown:'Total shown', pTaxShown:'VAT shown', pNetShown:'Net shown',
+ pDeductible:'deductible', pBeforeTax:'before VAT',
+ pNoNumber:'No invoice number', pNoNumberShort:'No number', pNeedsFix:'need completing',
+ pSearch:'Search by supplier, invoice or VAT number', pAllMonths:'All months',
+ pNone:'No invoices yet — scan the first one.', pNeedTotal:'Total is required.',
+ pDupAsk:'This invoice was already entered on {d} for {t}. Save anyway?',
+ aiFailed:'Automatic reading failed.',
+ aiErr_no_key:'The reading key is not set in the function secrets.',
+ aiErr_bad_key:'The reading key is invalid.',
+ aiErr_rate:'Rate limit reached — try again shortly.',
+ aiErr_too_big:'Image too large — shoot at lower quality.',
+ aiErr_bad_type:'File type not supported.', aiErr_no_image:'No image.',
+ aiErr_unreachable:'Could not reach the reading service.',
+ aiErr_no_result:'The service returned no result.', aiErr_api_error:'Reading service error.', lvEntries:'leaves', lvDaysThisYear:'Approved days this year',
  lvStaffCount:'People with leave', lvShownDays:'Days shown',
  lvSearch:'Search by name, type or visa number', lvAllStatus:'All statuses', lvAllYears:'All years',
  lvWaitSup:'With manager', lvWaitMgr:'With GM', lvPeriod:'Period',
- details:'Details', lvReset:'Reset to pending',
+ lvReset:'Reset to pending',
  lvApproved:'Approved', lvRejected:'Rejected', lvWaitSupShort:'with manager',
  lvTrail:'Approval trail', lvBySup:'Department manager', lvByMgr:'General manager', lvByRej:'Rejected by',
  lvNotYet:'Not yet', lvDetails:'Leave details',
@@ -1097,6 +1151,10 @@ const EN={
  fuUndone:'Undone', fuVehicles:'vehicles', fuAvgPrice:'Avg price', fuAvgFill:'Avg fill',
  fuStation:'Station', fuProduct:'Product', fuInReg:'In register', fuUnreg:'Unregistered',
  fuUnregHead:'{n} plates drawing fuel are not in the vehicle register',
+ fuGhostHead:'{m} is recorded as imported but has no transactions',
+ fuGhostBody:'The import log says {n} transactions worth {a}; the database holds none. Either the import wrote the month row and failed on the transactions, or it was undone and the row stayed behind.',
+ fuGhostFix:'Clear the month row, then upload the file again — re-importing is blocked until it is cleared.',
+ fuGhostBtn:'Clear the row and re-import',
  fuUnregNote:'Each plate here needs an explanation: a vehicle missing from the register, or a card still active on a vehicle the company no longer owns?',
  fuOfBill:'of the bill', fuNear:'{n} min after the previous', fuTiny:'Tiny fill', fuNight:'Night fill',
  fuSummaryOnly:'This month was imported from the monthly summary — it has no per-transaction detail. Import the detailed report to see it.',
@@ -1302,7 +1360,32 @@ async function rest(path,opt,retry){
  const x=await r.text();return x?JSON.parse(x):null}
 
 const api={
- sel:(tb,q)=>rest(tb+'?select=*'+(q||'')),
+ /*  الجلب على صفحات.
+     كان الطلب يأتي دفعةً واحدة، و PostgREST يسقف عدد الصفوف في
+     الردّ الواحد ثم يسكت — لا خطأ ولا تحذير، تنقص صفوفٌ فحسب
+     فتصير أرقام التقارير أقلّ من الحقيقة بهدوء. وجداول الوقود
+     تجاوزت الألفين، فالسقف صار على بُعد خطوة.
+
+     والترتيب بـ id شرطٌ لا زينة: بلا ترتيب ثابت لا تضمن القاعدة
+     أن الصفحة الثانية تُكمل الأولى، فقد تتكرّر صفوف وتسقط أخرى.
+     وما لا عمود id فيه (الكشوف المجمَّعة) يُطلب كما كان — وهي
+     صغيرة لا تبلغ السقف أصلاً.                                   */
+ sel:async(tb,q)=>{
+  const PAGE=1000;
+  let order='&order=id.asc', out=[], off=0;
+  for(;;){
+   let part;
+   try{part=await rest(tb+'?select=*'+(q||'')+order+'&limit='+PAGE+'&offset='+off)}
+   catch(e){
+    if(order&&off===0){order='';continue}   /* لا عمود id — نطلبه كما كان */
+    throw e}
+   part=part||[];
+   out=off?out.concat(part):part;
+   if(part.length<PAGE||!order)break;       /* آخر صفحة، أو لا ترتيب فلا تقسيم */
+   off+=PAGE;
+   if(off>400000)break;                     /* حارس ضدّ حلقة لا تنتهي */
+  }
+  return out},
  ins:(tb,row)=>rest(tb,{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(row)}),
  upd:(tb,id,patch)=>rest(tb+'?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(patch)}),
  del:(tb,id)=>rest(tb+'?id=eq.'+id,{method:'DELETE'}),
@@ -1340,6 +1423,7 @@ async function receiptLink(path){
  }finally{busy(false)}}
 
 /* ───────── تحميل البيانات ───────── */
+const PTABLES=['purchase_invoices','purchase_lines'];
 const TABLES=['org_settings','departments','projects','positions','employers','employees','vehicles',
  'leaves','daily_reports','custody','custody_expenses','fleet_log',
  'time_adjustments','company_docs','vehicle_files','adj_periods','vehicle_drivers',
@@ -1347,7 +1431,10 @@ const TABLES=['org_settings','departments','projects','positions','employers','e
 
 async function load(){
  const out={};
- await Promise.all(TABLES.map(async tb=>{try{out[tb]=await api.sel(tb)||[]}catch(e){out[tb]=[]}}));
+ /*  جدولا المشتريات لا يقرؤهما إلا المالية. ونطلبهما لهم وحدهم
+     كي لا يُرسل الموظف طلبين يردّهما الخادم في كل تحميل.       */
+ const want=TABLES.concat(can('finance')?PTABLES:[]);
+ await Promise.all(want.map(async tb=>{try{out[tb]=await api.sel(tb)||[]}catch(e){out[tb]=[]}}));
  const nameOf=(arr,id)=>(arr.find(x=>x.id===id)||{}).name||'';
  S={
   org:(out.org_settings&&out.org_settings[0])||null,
@@ -1363,6 +1450,13 @@ async function load(){
   veh:out.vehicles.map(v=>({id:v.id,plate:v.plate,model:v.model,year:v.year||'',type:v.type||'',driver:v.driver_id||'',
     km:+v.km||0,dept_id:v.department_id||'',istimara:v.istimara_expiry||'',insurance:v.insurance_expiry||'',
     inspect:v.inspection_expiry||'',status:v.status||'نشطة'})),
+  pinv:(out.purchase_invoices||[]).map(i=>({id:i.id,sup:i.supplier_name||'',vat:i.supplier_vat||'',
+    no:i.invoice_no||'',date:i.invoice_date||'',total:+i.total||0,tax:+i.vat||0,
+    net:+i.subtotal||0,cur:i.currency||'SAR',cat:i.category||'',
+    project_id:i.project_id||'',src:i.source||'manual',img:i.image_path||'',
+    note:i.note||'',kind:i.kind||'ضريبية',status:i.status||'مسودة'})),
+  plines:(out.purchase_lines||[]).map(l=>({id:l.id,inv:l.invoice_id,n:+l.line_no||0,
+    desc:l.description||'',qty:+l.qty||0,price:+l.unit_price||0,tot:+l.line_total||0})),
   leave:out.leaves.map(l=>({id:l.id,emp:l.employee_id,type:l.type,from:l.from_date,to:l.to_date,
     status:l.status,note:l.note||'',
     supName:l.sup_name||'',supAt:l.sup_at||'',mgrName:l.mgr_name||'',mgrAt:l.mgr_at||'',
@@ -2775,7 +2869,8 @@ function navModel(){
  if(can('fuel'))ops.push(['fuel','gas',t('fuTitle'),0]);
  if(can('finance'))ops.push(['fleetrep','chart',t('fleetReport'),0]);
  secs.push([t('navOps'),ops]);
- if(can('finance'))secs.push([t('navMoney'),[['ledger','book',t('ledger'),0]]]);
+ if(can('finance'))secs.push([t('navMoney'),[['purch','doc',t('purchases'),0],
+   ['ledger','book',t('ledger'),0]]]);
  if(can('finance')||me.role==='supervisor')secs.push([t('companyWord'),[['cdocs','doc',t('cdocs'),0]]]);
  const adm=[];
  if(can('manage'))adm.push(['settings','gear',t('settings'),0]);
@@ -3611,6 +3706,282 @@ function leaveV(){
        :`<button class="lnk" data-act="lvOpen" data-id="${l.id}">${t('details')}</button>`}</td>`:''}
    </tr>`}).join(''):`<tr><td colspan="${NC}" class="empty">${all.length?t('noMatch'):t('noLeaves')}</td></tr>`}</tbody></table></div>`}
 
+/* ═══════════════ فواتير المشتريات ═══════════════
+   تُصوَّر الفاتورة، فيُقرأ رمزها الضريبي أولاً — وهو مكتوبٌ في
+   الرمز لا مستنبَطٌ من صورة، فلا يخطئ ولا يكلّف شيئاً — ثم يُستدعى
+   الذكاء الاصطناعي لما ليس في الرمز: رقم الفاتورة والأصناف.      */
+
+const PF={q:'',m:''};
+let PNEW=null;        /* الفاتورة قيد المراجعة قبل الحفظ */
+
+/*  الرمز الضريبي السعودي: TLV داخل Base64.
+      ١ اسم المورّد · ٢ الرقم الضريبي · ٣ التاريخ والوقت
+      ٤ الإجمالي شامل الضريبة · ٥ الضريبة
+    والمرحلة الثانية تضيف وسوماً ٦ فما فوق نتجاوزها.             */
+function zatcaTLV(b64){
+ let raw;
+ try{raw=Uint8Array.from(atob(String(b64||'').trim()),c=>c.charCodeAt(0))}catch(e){return null}
+ const out={};let i=0,seen=0;
+ while(i+2<=raw.length){
+  const tag=raw[i],len=raw[i+1];
+  if(i+2+len>raw.length)return seen?out:null;
+  if(tag>=1&&tag<=5)out[tag]=new TextDecoder('utf-8').decode(raw.subarray(i+2,i+2+len));
+  i+=2+len;seen++}
+ return seen?out:null}
+
+/*  قراءة الرمز من الصورة. BarcodeDetector مدمج في كروم وأندرويد،
+    وغائب عن سفاري — فنفحص وجوده ولا نفترضه.                     */
+const hasQR=()=>typeof window!=='undefined'&&'BarcodeDetector'in window;
+
+async function readQR(file){
+ if(!hasQR())return null;
+ try{
+  const det=new window.BarcodeDetector({formats:['qr_code']});
+  const bmp=await createImageBitmap(file);
+  const codes=await det.detect(bmp);
+  if(bmp.close)bmp.close();
+  for(const c of codes||[]){const d=zatcaTLV(c.rawValue);if(d)return d}
+  return null}
+ catch(e){return null}}
+
+const pnum=v=>{const n=parseFloat(String(v??'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x0660)
+  .replace(/[^\d.\-]/g,''));return isNaN(n)?null:n};
+
+async function readInvoiceAI(file){
+ const b64=await new Promise((res,rej)=>{const r=new FileReader();
+  r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(file)});
+ const r=await fetch(base()+'/functions/v1/read-invoice',{method:'POST',
+  headers:headers({'Content-Type':'application/json'}),
+  body:JSON.stringify({image:b64,media_type:file.type||'image/jpeg'})});
+ const j=await r.json().catch(()=>({}));
+ if(!j||!j.ok)throw new Error(t('aiErr_'+(j&&j.code))||t('aiFailed'));
+ return j}
+
+async function pickInvoice(file){
+ if(!file||!file.size)return;
+ busy(true);
+ try{
+  const qr=await readQR(file);
+  let ai=null,usage=null,aiErr='';
+  try{const r=await readInvoiceAI(file);ai=r.data;usage=r.usage}
+  catch(ex){aiErr=ex.message}
+
+  /*  الرمز يغلب الذكاء الاصطناعي حيثما تعارضا: الأول منقولٌ حرفياً
+      من الفاتورة، والثاني مقروءٌ من صورة.                        */
+  const ts=qr&&qr[3]?qr[3]:'';
+  PNEW={
+   file,
+   sup : (qr&&qr[1])||(ai&&ai.supplier_name)||'',
+   vat : digits((qr&&qr[2])||(ai&&ai.supplier_vat)||''),
+   no  : (ai&&ai.invoice_no)||'',
+   date: (ts?String(ts).slice(0,10):'')||(ai&&ai.invoice_date)||'',
+   ts,
+   total: (qr&&pnum(qr[4]))??(ai&&ai.total)??null,
+   tax  : (qr&&pnum(qr[5]))??(ai&&ai.vat)??null,
+   cur  : (ai&&ai.currency)||'SAR',
+   /*  الرمز الضريبي قاطع. وإن غاب فرأيُ القارئ الآلي، وإلا
+       فوجودُ رقم ضريبي أو مبلغ ضريبة.                          */
+   kind: qr?'ضريبية'
+        :(ai&&ai.is_tax_invoice===false)?'غير ضريبية'
+        :(ai&&(ai.supplier_vat||ai.vat))?'ضريبية':'غير ضريبية',
+   lines: (ai&&Array.isArray(ai.lines)?ai.lines:[]).filter(x=>x&&(x.description||x.line_total)),
+   unread:(ai&&Array.isArray(ai.unreadable)?ai.unreadable:[]),
+   fromQR: !!qr, usage, aiErr};
+  openInvoiceForm();
+ }catch(ex){toast(ex.message)}
+ finally{busy(false)}}
+
+/*  حقلٌ مقروءٌ من الرمز يُعلَّم، وحقلٌ لم يُقرأ يُعلَّم — كي يعرف
+    المحاسب أين ينظر بدل أن يراجع كل شيء أو لا يراجع شيئاً.      */
+function pSrcTag(k){
+ const P=PNEW;if(!P)return '';
+ if(P.fromQR&&['sup','vat','total','tax','date'].includes(k))
+   return `<span class="tag ok">${t('pFromQR')}</span>`;
+ const map={no:'invoice_no',sup:'supplier_name',total:'total',tax:'vat',date:'invoice_date'};
+ if(P.unread.includes(map[k]))return `<span class="tag warn">${t('pUnread')}</span>`;
+ return ''}
+
+function openInvoiceForm(){
+ const P=PNEW;if(!P)return;
+ $('#dlgTitle').textContent=t('pReview');
+ $('#dlg').classList.add('wideDlg');
+ $('#dlgSave').hidden=false;$('#dlgSave').disabled=false;$('#dlgSave').textContent=t('save');
+ /*  الوسم بجانب العنوان لا تحته: الحقل عمودي، فالوسم بلا لفّ
+     يصير سطراً كاملاً ويتضاعف طول النموذج.                      */
+ const f=(k,lab,type)=>`<label class="${k==='sup'?'wide':''}"><span class="lrow">${lab}${pSrcTag(k)}</span>
+   <input id="p_${k}" type="${type||'text'}" value="${esc(P[k]??'')}" ${type==='number'?'step="any"':''}></label>`;
+ $('#fields').innerHTML=`
+  ${P.fromQR?`<p class="note" style="background:var(--oksoft);color:var(--ok)">${t('pQRok')}</p>`
+    :`<p class="note">${t('pNoQR')}</p>`}
+  ${P.aiErr?`<p class="note bad">${esc(P.aiErr)}</p>`:''}
+  <label class="wide"><span class="lrow">${t('pKind')}</span><select id="p_kind">
+    <option value="ضريبية" ${P.kind==='ضريبية'?'selected':''}>${t('pKindTax')}</option>
+    <option value="غير ضريبية" ${P.kind==='غير ضريبية'?'selected':''}>${t('pKindNoTax')}</option>
+  </select></label>
+  ${f('sup',t('pSupplier'))}
+  ${f('vat',t('pVat'))}
+  ${f('no',t('pInvNo'))}
+  ${f('date',t('pDate'),'date')}
+  ${f('total',t('pTotal'),'number')}
+  ${f('tax',t('pTax'),'number')}
+  <label>${t('pCat')}<input id="p_cat" type="text" value=""></label>
+  <label>${t('project')}<select id="p_proj"><option value="">—</option>
+    ${S.projects.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></label>
+  <label class="wide">${t('note')}<input id="p_note" type="text" value=""></label>
+  <div class="wide"><p class="note" id="p_calc"></p></div>
+  ${P.lines.length?`<div class="wide"><h4 class="sechead2">${t('pLines')} (${num(P.lines.length)})</h4>
+    <div class="subwrap"><table class="sub"><thead><tr><th>${t('pDesc')}</th><th>${t('pQty')}</th>
+      <th>${t('pPrice')}</th><th>${t('total')}</th></tr></thead><tbody>
+      ${P.lines.map(l=>`<tr><td>${esc(l.description||'—')}</td><td>${l.qty??'—'}</td>
+        <td>${l.unit_price??'—'}</td><td>${l.line_total??'—'}</td></tr>`).join('')}
+     </tbody></table></div></div>`:''}
+  ${P.usage?`<p class="note wide" style="margin-top:10px">${t('pCost')} $${P.usage.usd.toFixed(5)}
+    · ${num(P.usage.in)}+${num(P.usage.out)} ${t('pTokens')}</p>`:''}`;
+ pCalc();
+ ['p_total','p_tax'].forEach(id=>{const el=$('#'+id);if(el)el.addEventListener('input',pCalc)});
+ const kk=$('#p_kind');if(kk)kk.addEventListener('change',pCalc);
+ onSave=saveInvoice;
+ if(!$('#dlg').open)$('#dlg').showModal()}
+
+function pCalc(){
+ const el=$('#p_calc');if(!el)return;
+ const kind=($('#p_kind')&&$('#p_kind').value)||'ضريبية';
+ const tot=pnum($('#p_total')&&$('#p_total').value);
+ let tax=pnum($('#p_tax')&&$('#p_tax').value);
+
+ /*  الفاتورة غير الضريبية صافيها إجماليها، ولا معنى لتنبيه «ليست
+     ١٥٪» فيها — وهو تنبيهٌ لو ظهر على كل فاتورة بقالة لتعوّد
+     المستخدم تجاهله، فضاع نفعه حيث يلزم.                        */
+ const noTax=kind==='غير ضريبية';
+ const tx=$('#p_tax');if(tx)tx.disabled=noTax;
+ if(noTax){
+  if(tot==null){el.textContent='';return}
+  el.innerHTML=`${t('pNet')}: <b>${money(tot)}</b> · <span class="tag">${t('pKindNoTax')}</span>`;
+  return}
+ if(tot==null||tax==null){el.textContent='';return}
+ const net=Math.round((tot-tax)*100)/100;
+ const rate=net>0?Math.round(tax/net*1000)/10:0;
+ el.innerHTML=`${t('pNet')}: <b>${money(net)}</b> · ${t('pRate')}: <b>${rate}%</b>`
+  +(Math.abs(rate-15)>0.6?` <span class="tag warn">${t('pRateOdd')}</span>`:'');}
+
+async function saveInvoice(){
+ const P=PNEW;if(!P)return false;
+ const v=k=>{const el=$('#p_'+k);return el?el.value.trim():''};
+ const no=v('no'),vat=digits(v('vat'));
+ const total=pnum(v('total')),tax=pnum(v('tax'));
+ if(total==null){toast(t('pNeedTotal'));return false}
+
+ if(no){
+  try{const d=await api.rpc('purchase_dup',{p_vat:vat,p_no:no,p_sup:v('sup')});
+   const row=Array.isArray(d)?d[0]:d;
+   if(row&&row.id&&!ask(t('pDupAsk').replace('{d}',row.invoice_date||'—')
+     .replace('{t}',money(+row.total||0))))return false}catch(e){}}
+
+ let path='';
+ if(P.file)try{path=await uploadReceipt(P.file)}catch(e){toast(e.message)}
+
+ const rows=await api.ins('purchase_invoices',{
+   supplier_name:v('sup')||null,supplier_vat:vat||null,invoice_no:no||null,
+   invoice_date:v('date')||null,invoice_ts:P.ts||null,
+   total,vat:(v('kind')==='غير ضريبية'?0:tax),kind:v('kind')||null,currency:P.cur||'SAR',
+   category:v('cat')||null,project_id:nul(v('proj')),
+   source:P.fromQR?'qr':(P.usage?'ai':'manual'),
+   image_path:path||null,note:v('note')||null});
+ const inv=Array.isArray(rows)?rows[0]:rows;
+ if(inv&&inv.id&&P.lines.length){
+  await api.ins('purchase_lines',P.lines.map((l,i)=>({invoice_id:inv.id,line_no:i+1,
+    description:l.description||null,qty:l.qty??null,unit_price:l.unit_price??null,
+    line_total:l.line_total??null})));}
+ PNEW=null;toast(t('savedOk'));return true}
+
+/*  ورقتان: الفواتير وبنودها، تربطهما خانة «رقم الفاتورة».
+    هكذا تُستورد في rent جدولاً جدولاً دون فكٍّ ولا تركيب.       */
+async function exportPurchases(){
+ const rows=(S.pinv||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ if(!rows.length)return toast(t('expEmpty'));
+ const proj=id=>(S.projects.find(x=>x.id===id)||{}).name||'';
+ const H1=LANG==='en'
+  ?['Supplier','VAT number','Invoice type','Invoice number','Date','Before tax','VAT','Total','Currency','Category','Project','Source','Notes']
+  :['المورّد','الرقم الضريبي','نوع الفاتورة','رقم الفاتورة','التاريخ','قبل الضريبة','الضريبة','الإجمالي','العملة','البند','المشروع','المصدر','ملاحظات'];
+ const SRC={qr:LANG==='en'?'QR':'الرمز الضريبي',ai:LANG==='en'?'AI':'قراءة آلية',
+            manual:LANG==='en'?'Manual':'يدوي'};
+ const KIND=LANG==='en'?{'ضريبية':'Tax','غير ضريبية':'Non-tax'}:{};
+ const S1=rows.map(i=>[i.sup,i.vat,KIND[i.kind]||i.kind,i.no,i.date,i.net,i.tax,i.total,i.cur,i.cat,
+   proj(i.project_id),SRC[i.src]||i.src,i.note]);
+ const H2=LANG==='en'?['Invoice number','Supplier','#','Description','Qty','Unit price','Line total']
+                     :['رقم الفاتورة','المورّد','م','الصنف','الكمية','سعر الوحدة','الإجمالي'];
+ const byInv={};rows.forEach(i=>byInv[i.id]=i);
+ const S2=(S.plines||[])
+  .filter(l=>byInv[l.inv])
+  .sort((a,b)=>String(byInv[a.inv].date).localeCompare(String(byInv[b.inv].date))||a.n-b.n)
+  .map(l=>[byInv[l.inv].no,byInv[l.inv].sup,l.n,l.desc,l.qty,l.price,l.tot]);
+ const sheets=[{name:LANG==='en'?'Invoices':'الفواتير',rows:[H1,...S1]}];
+ if(S2.length)sheets.push({name:LANG==='en'?'Lines':'البنود',rows:[H2,...S2]});
+ await downloadXLSX((LANG==='en'?'purchases-':'المشتريات-')+TODAY+'.xlsx',sheets);
+ toast(t('expDone')+' — '+rows.length)}
+
+function purchasesV(){
+ const all=S.pinv||[];
+ const months=[...new Set(all.map(i=>String(i.date||'').slice(0,7)).filter(Boolean))]
+   .sort((a,b)=>b.localeCompare(a));
+ const rows=all
+  .filter(i=>!PF.m||String(i.date||'').slice(0,7)===PF.m)
+  .filter(i=>{if(!PF.q)return true;const q=nrm(PF.q);
+   return nrm(i.sup).includes(q)||nrm(i.no).includes(q)||String(i.vat).includes(PF.q.trim())})
+  .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const sum=k=>rows.reduce((a,i)=>a+(+i[k]||0),0);
+ const noNo=all.filter(i=>!i.no).length;
+
+ return`<div class="pagehead"><div><h1>${t('purchases')}</h1>
+   <p>${num(all.length)} ${t('pInvoices')}</p></div>
+  <div class="acts">
+   <button class="btn" data-act="expPinv">${t('expBtn')}</button>
+   <label class="btn gold" for="pFile">${t('pShoot')}</label>
+   <input id="pFile" type="file" hidden accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" capture="environment">
+  </div></div>
+ <div class="kpis">
+  <div class="kpi"><div class="lab">${t('pTotalShown')}</div>
+   <div class="num" style="font-size:24px">${money(sum('total'))}</div>
+   <div class="sub">${num(rows.length)} ${t('pInvoices')}</div></div>
+  <div class="kpi"><div class="lab">${t('pTaxShown')}</div>
+   <div class="num" style="font-size:24px">${money(sum('tax'))}</div>
+   <div class="sub">${num(rows.filter(i=>i.kind!=='غير ضريبية').length)} ${t('pTaxable')}</div></div>
+  <div class="kpi"><div class="lab">${t('pNetShown')}</div>
+   <div class="num" style="font-size:24px">${money(sum('net'))}</div>
+   <div class="sub">${t('pBeforeTax')}</div></div>
+  <div class="kpi"><div class="lab">${t('pKindNoTax')}</div>
+   <div class="num">${num(rows.filter(i=>i.kind==='غير ضريبية').length)}</div>
+   <div class="sub">${money(rows.filter(i=>i.kind==='غير ضريبية').reduce((a,i)=>a+i.total,0))}</div></div>
+ </div>
+ <div class="bar">
+  <span class="field"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--ink3)" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+   <input id="pq" type="search" placeholder="${t('pSearch')}" value="${esc(PF.q)}" aria-label="${t('pSearch')}"></span>
+  <span class="field" style="flex:0 1 160px"><select id="pm" aria-label="${t('month')}">
+   <option value="">${t('pAllMonths')}</option>
+   ${months.map(m=>`<option value="${esc(m)}" ${PF.m===m?'selected':''}>${esc(m)}</option>`).join('')}</select></span>
+ </div>
+ <div class="tbl"><table class="cdt lvt"><thead><tr>
+   <th>${t('pSupplier')}</th><th>${t('pInvNo')}</th><th>${t('pDate')}</th>
+   <th>${t('pNet')}</th><th>${t('pTax')}</th><th>${t('total')}</th><th></th></tr></thead>
+  <tbody>${rows.length?rows.map(i=>`<tr>
+    <td class="nm"><b dir="auto">${esc(i.sup)||'<span class="muted">—</span>'}</b>
+     <small dir="auto">${i.kind==='غير ضريبية'?t('pKindNoTax'):(i.vat?esc(i.vat):t('pKindTax'))}${
+       i.cat?' · '+esc(i.cat):''}</small></td>
+    <td class="mono">${i.no?esc(i.no):`<span class="tag warn">${t('pNoNumberShort')}</span>`}</td>
+    <td class="mono">${fmtDS(i.date)}</td>
+    <td class="mono">${money(i.net)}</td>
+    <td class="mono">${money(i.tax)}</td>
+    <td class="mono"><b>${money(i.total)}</b></td>
+    <td class="acts2">
+     ${i.img?`<button class="lnk" data-act="viewRcp" data-path="${esc(i.img)}">${t('openFile')}</button>`:''}
+     <button class="lnk danger" data-act="delPinv" data-id="${i.id}">${t('del')}</button></td>
+   </tr>`).join(''):`<tr><td colspan="7" class="empty">${all.length?t('noMatch'):t('pNone')}</td></tr>`}</tbody>
+  ${rows.length?`<tfoot><tr><td colspan="3"><b>${t('total')}</b></td>
+    <td class="mono"><b>${money(sum('net'))}</b></td>
+    <td class="mono"><b>${money(sum('tax'))}</b></td>
+    <td class="mono"><b>${money(sum('total'))}</b></td><td></td></tr></tfoot>`:''}
+  </table></div>`}
+
 /* ---------- العُهد ---------- */
 function custodyV(){
  const open=S.custody.filter(c=>c.status==='مفتوحة');
@@ -3677,10 +4048,22 @@ const vehByPlate=p=>{const k=plateKey(p);return S.veh.find(v=>plateKey(v.plate)=
 
 let FU={month:'',open:'',openM:''};  /* الشهر المعروض، وصف اللوحة المفتوح، والشهر المفتوح داخله */
 
+/*  الشهور من الجدولين معاً: العمليات، وسجلّ الأشهر المستوردة.
+    فشهرٌ سُجّل استيراده وخلت عملياته كان يختفي من القائمة بلا
+    أثر — يراه المستخدم في «الأشهر المستوردة» ولا يجده في الشاشة
+    فيظنّ البرنامج ضيّع ملفه. صار يظهر ويقول ما حلّ به.          */
 function fuelMonths(){
  const m={};
  for(const f of (S.fuel||[]))m[f.month]=1;
+ for(const p of (S.fuPeriods||[]))if(p.month)m[p.month]=1;
  return Object.keys(m).sort().reverse()}
+
+/*  الشهر مسجَّل ولا عمليات له = سطرٌ يتيم.  */
+function fuGhost(month){
+ const p=(S.fuPeriods||[]).find(x=>x.month===month);
+ if(!p)return null;
+ const n=(S.fuel||[]).filter(f=>f.month===month).length;
+ return n?null:p}
 
 /*  صف لكل مركبة في الشهر المختار  */
 function fuelRows(month){
@@ -3728,6 +4111,14 @@ function fuelV(){
   <div class="kpi"><div class="lab">${t('fuVehicles')}</div><div class="num">${num(R.length)}</div><div class="sub">${num(T.n)} ${t('fuTx')}</div></div>
   <div class="kpi"><div class="lab">${t('fuAvgPrice')}</div><div class="num">${T.ltr?(T.amt/T.ltr).toFixed(2):'—'}</div><div class="sub">${t('perLiter')}</div></div>
  </div>
+
+ ${(()=>{const g=fuGhost(FU.month);return g?`
+   <p class="note" style="background:var(--badsoft);color:var(--bad)">
+    <b>${t('fuGhostHead').replace('{m}',esc(FU.month))}</b><br>
+    ${t('fuGhostBody').replace('{n}',num(g.tx_count||0)).replace('{a}',money(g.amount||0))}<br>
+    ${t('fuGhostFix')}
+    <button class="btn sm" data-act="undoFuel" data-month="${esc(FU.month)}"
+      style="margin-top:9px">${t('fuGhostBtn')}</button></p>`:''})()}
 
  ${un.length?`<p class="note" style="background:var(--badsoft);color:var(--bad)">
    <b>${t('fuUnregHead').replace('{n}',num(un.length))}</b> — ${num(Math.round(unL))} ${t('liter')}
@@ -4086,7 +4477,7 @@ function users(){
 const VIEWS={
  home:[home,1], employees:[employees,1], vehicles:[vehiclesV,1], renewals:[renewals,'team'],
  leave:[leaveV,1], custody:[custodyV,1], monthly:[monthlyV,'team'], adjust:[adjustV,'team'], fleet:[fleet,'finance'],
- ledger:[ledgerV,'finance'],
+ ledger:[ledgerV,'finance'], purch:[purchasesV,'finance'],
  cdocs:[cdocsV,'team'], fleetrep:[fleetReportV,'finance'], fuel:[fuelV,'fuel'],
  settings:[settings,'manage'], users:[users,'admin']};
 let cur='home';
@@ -4187,6 +4578,12 @@ $('#view').addEventListener('input',e=>{
   VF.q=$('#vq').value;VF.st=$('#vst').value;render();
   const el=$('#'+e.target.id);if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(x){}}
   return}
+ if(e.target.id==='pFile'){const f=e.target.files&&e.target.files[0];
+  e.target.value='';if(f)pickInvoice(f);return}
+ if(e.target.id==='pq'||e.target.id==='pm'){
+  PF.q=$('#pq').value;PF.m=$('#pm').value;render();
+  const el=$('#'+e.target.id);if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(x){}}
+  return}
  if(e.target.id==='lvq'||e.target.id==='lvst'||e.target.id==='lvy'){
   LF.q=$('#lvq').value;LF.st=$('#lvst').value;LF.y=$('#lvy').value;render();
   const el=$('#'+e.target.id);if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(x){}}
@@ -4228,6 +4625,10 @@ document.addEventListener('click',async e=>{
   impCdoc:()=>{if(can('finance'))openImport('cdoc')},
   expEmp:()=>{if(can('manage'))exportKind('emp')},
   expLeave:()=>{if(can('manage'))exportKind('leave')},
+  expPinv:()=>{if(can('finance'))exportPurchases()},
+  delPinv:async()=>{if(!can('finance'))return;if(!ask(t('confirmDelItem')))return;
+   try{busy(true);await api.del('purchase_invoices',id);await refreshAll();toast(t('deletedOk'))}
+   catch(ex){toast(ex.message)}finally{busy(false)}},
   impLeave:()=>{if(can('manage'))openImport('leave')},
   expVeh:()=>{if(can('manage'))exportKind('veh')},
   expCdoc:()=>{if(can('finance'))exportKind('cdoc')},
